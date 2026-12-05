@@ -6,7 +6,7 @@ Dự án xây dựng mô hình mạng lõi Data Center 3 lớp thu gọn (Collap
 
 ## 1. Sơ đồ Topology & Chú thích Kiến trúc
 
-![Data Center Core Network Topology](images/topology-diagram.png)
+![Data Center Core Network Topology](Data Center Core Network Topology.png)
 *(Thay đường dẫn trên bằng ảnh chụp màn hình sơ đồ thực tế trong EVE-NG của bạn)*
 
 ```text
