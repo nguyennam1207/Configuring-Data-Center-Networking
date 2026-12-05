@@ -59,8 +59,6 @@ Dự án xây dựng mô hình mạng lõi Data Center 3 lớp thu gọn (Collap
 ### 4.1. Trạng thái HSRP trước khi ngắt thiết bị chính (`Core-SW1` Active)
 * **`Core-SW1` giữ vai trò `Active` cho tất cả các VLAN, `Core-SW2` ở trạng thái `Standby` sẵn sàng tiếp quản:**
 
-![HSRP Before Failover](images/hsrp-before-failover.png)
-
 ```text
 Core-SW2# show standby brief
                      P indicates configured to preempt.
@@ -75,8 +73,6 @@ Vl40        40   100   Standby 10.10.40.251    local           10.10.40.254
 ### 4.2. Trạng thái HSRP sau khi ngắt thiết bị chính (`Core-SW2` lên Active)
 * **Ngay sau khi `Core-SW1` ngắt kết nối, `Core-SW2` tự động chuyển sang trạng thái `Active` (`local`) và tiếp nhận toàn bộ lưu lượng định tuyến:**
 
-![HSRP After Failover](images/hsrp-after-failover.png)
-
 ```text
 Core-SW2# show standby brief
                      P indicates configured to preempt.
@@ -89,8 +85,6 @@ Vl40        40   100   Active  local           unknown         10.10.40.254
 ```
 
 ### 4.3. Kết quả Ping liên tục & Thống kê độ gián đoạn trên `PC-User`
-
-![Ping Failover Result](images/ping-failover-result.png)
 
 ```text
 VPCS> ping 8.8.8.8 -t
