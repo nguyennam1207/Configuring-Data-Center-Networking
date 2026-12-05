@@ -7,32 +7,6 @@ Dự án xây dựng mô hình mạng lõi Data Center 3 lớp thu gọn (Collap
 ## 1. Sơ đồ Topology & Chú thích Kiến trúc
 
 ![Data Center Core Network Topology](/topology-diagram.png)
-*(Thay đường dẫn trên bằng ảnh chụp màn hình sơ đồ thực tế trong EVE-NG của bạn)*
-
-```text
-                        [ Internet / WAN (NAT/Cloud0) ]
-                                       | (f0/0 - DHCP)
-                                 +------------+
-                                 |   R-Edge   |  (Cisco 7206VXR: NAT Overload, OSPF, ACL)
-                                 +------------+
-                         (f1/0) /              \ (f2/0)
-               172.16.0.0/30   /                \   172.16.0.4/30
-               (OSPF Primary) /                  \ (OSPF Backup - Cost 50)
-                             /                    \
-                 (e0/0) +----------+  LACP   +----------+ (e0/0)
-                        | Core-SW1 |=========| Core-SW2 |  (L3 Switches: HSRP v2 Active/Standby)
-                        +----------+  Po1    +----------+
-                           |    \              /    |
-                           |     \   Trunk    /     |
-                           |      \ (802.1Q) /      |
-                           |       \        /       |
-                     +----------+   \      /   +----------+
-                     | ACC-SW1  |----+----+----| ACC-SW2  |  (L2 Access Switches)
-                     +----------+              +----------+
-                      |        |                |        |
-                (VLAN 10)  (VLAN 20)      (VLAN 30)  (VLAN 40)
-                 PC-Admin  App-Server     SAN-Storage PC-User
-```
 
 ### Chú thích các thành phần chính trên Topology
 * **Router biên (`R-Edge` - Cisco 7206VXR):**
